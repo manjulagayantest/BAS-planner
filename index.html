@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book A Scientist · Planner</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f5f6fa;--card:#fff;--ink:#1b1f33;--mut:#6a7089;--line:#e2e5ef;--acc:#3b4fd8;--acc2:#eef0ff;--warn:#b45309;--warnbg:#fff4e0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141f;--card:#1c1f30;--ink:#eceefa;--mut:#9aa0bd;--line:#2f3350;--acc:#8c9bff;--acc2:#262a4a;--warn:#fbbf24;--warnbg:#3a2e12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141f;--card:#1c1f30;--ink:#eceefa;--mut:#9aa0bd;--line:#2f3350;--acc:#8c9bff;--acc2:#262a4a;--warn:#fbbf24;--warnbg:#3a2e12;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+h1{font-size:20px;margin:0}h1 small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,input,textarea,button{font:inherit;color:var(--ink)}
+select,input,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+select#proj{width:auto;font-weight:600;font-size:16px}
+textarea{min-height:70px;resize:vertical}
+button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.pri{color:#12141f}}
+button.danger{color:#c0392b}
+.stats{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0 10px}
+.bar i{display:block;height:100%;background:#16a34a;transition:width .3s}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border-radius:20px;padding:4px 11px;font-size:13px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.card:hover{border-color:var(--acc)}
+.date{min-width:54px;text-align:center;background:var(--acc2);border-radius:10px;padding:6px 4px;align-self:flex-start}
+.date b{display:block;font-size:22px;line-height:1.1}.date span{font-size:12px;color:var(--mut);text-transform:uppercase}
+.main{flex:1;min-width:0}
+.sp{font-weight:600}.tp{color:var(--mut)}
+.meta{font-size:12.5px;color:var(--mut);margin-top:4px}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:20px;padding:2px 10px;margin-left:6px;vertical-align:1px}
+.s-Idea{background:#e5e7eb;color:#374151}.s-Invited{background:#dbeafe;color:#1e40af}.s-Accepted{background:#dcfce7;color:#166534}
+.s-Confirmed{background:#16a34a;color:#fff}
+.card:has(.s-Accepted){border-left:4px solid #16a34a}
+.card:has(.s-Confirmed){border-left:4px solid #15803d}.s-Declined{background:#fee2e2;color:#991b1b}.s-Backup{background:#ede9fe;color:#5b21b6}
+.zoom{margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px}
+.zoom a{color:var(--acc);font-weight:600}
+.zoom button{padding:3px 10px;font-size:13px}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:3px 10px;font-size:13px}
+.empty{text-align:center;padding:40px 16px;color:var(--mut)}
+.ov{position:fixed;inset:0;background:rgba(10,12,25,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;z-index:20}
+.ov.on{display:flex}
+.modal{background:var(--card);border-radius:16px;padding:18px;width:100%;max-width:560px;margin:auto}
+.modal h2{margin:0 0 12px;font-size:18px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g .f{grid-column:1/-1}
+label{font-size:12.5px;color:var(--mut);display:block;margin-bottom:3px}
+.foot{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:24px;font-size:14px;display:none;z-index:30;max-width:90%}
+nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:10}
+.navin{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-weight:700;font-size:16px}.brand small{font-weight:400;color:var(--mut);margin-left:4px}
+.login{min-height:80vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px 28px;max-width:380px;width:100%;text-align:center}
+.lcard h1{font-size:24px;margin:6px 0 2px}.lcard p{margin:6px 0}.lcard .pri{display:inline-block;margin:16px 0 8px;padding:11px 22px;text-decoration:none;border-radius:10px;font-size:16px;background:var(--acc);color:#fff;font-weight:600;border:0;cursor:pointer}
+#lmsg{min-height:22px;margin-top:12px}
+@media (max-width:520px){.g{grid-template-columns:1fr}}
+</style></head><body>
+<nav id="nav"><div class="navin"><span class="brand">🔭 Book A Scientist<small>Planner</small></span></div></nav>
+<div class="wrap" id="main">
+<header>
+ <div class="row"><select id="proj" aria-label="Semester"></select><button id="newp">+ New semester</button></div>
+</header>
+<div id="app"><div class="empty">Loading…</div></div>
+</div>
+
+<div class="ov" id="ovp"><div class="modal">
+ <h2>New semester</h2>
+ <div class="g"><div><label>Semester</label><select id="np-s"><option>Spring</option><option>Summer</option><option selected>Fall</option><option>Winter</option></select></div>
+ <div><label>Year</label><input id="np-y" type="number" min="2020" max="2100"></div></div>
+ <div id="np-err" class="meta" style="color:#c0392b"></div>
+ <div class="foot"><button id="np-x">Cancel</button><button class="pri" id="np-ok">Create semester</button></div>
+</div></div>
+
+<div class="ov" id="ove"><div class="modal">
+ <h2 id="e-title">Session</h2>
+ <div class="g">
+  <div><label>Date</label><input id="e-date" type="date"></div>
+  <div><label>Status</label><select id="e-status"></select></div>
+  <div><label>Speaker</label><input id="e-sp" placeholder="e.g. Dr Jane Smith"></div>
+  <div><label>Affiliation</label><input id="e-org" placeholder="e.g. NASA JPL"></div>
+  <div class="f"><label>Topic</label><input id="e-topic"></div>
+  <div><label>Who is inviting</label><input id="e-who"></div>
+  <div><label>Invite sent on</label><input id="e-inv" type="date"></div>
+  <div class="f"><label>Confirmed Zoom link</label><input id="e-zoom" placeholder="https://zoom.us/j/…"></div>
+  <div class="f"><label>Notes (backup speakers, ideas, panel members…)</label><textarea id="e-notes"></textarea></div>
+ </div>
+ <div id="e-err" class="meta" style="color:#c0392b"></div>
+ <div class="foot"><button class="danger" id="e-del">Delete</button><div class="row"><button id="e-x">Cancel</button><button class="pri" id="e-ok">Save</button></div></div>
+</div></div>
+<div id="toast"></div>
+
+<script>
+let lastOwn=0,sig="";
+const ST=["Idea","Invited","Accepted","Confirmed","Declined","Backup"];
+const SEAS=["Spring","Summer","Fall","Winter"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let db,user,meId="",projects=[],sessions=[],cur=null,filter="all",names={},first=true,editing=null,orig=null,authed=false,connected=false,myName="";
+
+function sortedProjects(){return projects.slice().sort((a,b)=>(b.year*10+SEAS.indexOf(b.season))-(a.year*10+SEAS.indexOf(a.season)))}
+function needs(s){return ["Idea","Invited","Accepted"].includes(s.status)||(s.status==="Confirmed"&&!s.zoom)}
+function fmt(d){if(!d)return null;const [y,m,dd]=d.split("-").map(Number);const t=new Date(y,m-1,dd);return{m:t.toLocaleDateString("en-US",{month:"short"}),d:dd,w:t.toLocaleDateString("en-US",{weekday:"short"})}}
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",4000)}
+function safeUrl(u){return /^https:\/\//i.test(u||"")}
+function nm(id){return id===meId?"you":(names[id]||"your colleague")}
+
+function render(){
+ const sp=sortedProjects();
+ if(!cur||!sp.find(p=>p.id===cur)){let sv=null;try{sv=localStorage.getItem("bas-cur")}catch(e){}cur=(sv&&sp.find(p=>p.id===sv))?sv:(sp[0]&&sp[0].id)||null}
+ $("#proj").innerHTML=sp.map(p=>`<option value="${esc(p.id)}"${p.id===cur?" selected":""}>${esc(p.name)}</option>`).join("");
+ $("#proj").style.display=sp.length?"":"none";
+ const app=$("#app");
+ if(!cur){app.innerHTML=`<div class="empty"><h2 style="color:var(--ink)">Start your first semester</h2><p>Each semester (e.g. Fall 2026) is its own project with its own sessions, speakers and Zoom links.</p><button class="pri" onclick="openNew()">+ Create semester</button></div>`;return}
+ const all=sessions.filter(s=>s.project===cur).sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999"));
+ const planned=all.filter(s=>!["Declined","Backup"].includes(s.status));
+ const conf=planned.filter(s=>s.status==="Confirmed").length;
+ const nz=all.filter(s=>s.status==="Confirmed"&&!s.zoom).length;
+ const cnt=k=>all.filter(s=>s.status===k).length;
+ const list=all.filter(s=>filter==="all"||(filter==="needs"?needs(s):s.status===filter));
+ const chip=(k,l)=>`<span class="chip${filter===k?" on":""}" data-f="${k}">${l}</span>`;
+ let h=`<div class="stats"><div><b>${conf}</b> of <b>${planned.length}</b> sessions confirmed${nz?` · <span class="warn">${nz} missing Zoom link</span>`:""}</div>
+ <div class="bar"><i style="width:${planned.length?Math.round(conf/planned.length*100):0}%"></i></div>
+ <div class="chips">${chip("all","All "+all.length)}${chip("needs","Needs action "+all.filter(needs).length)}${ST.map(k=>chip(k,k+" "+cnt(k))).join("")}</div></div>
+ <div class="row" style="margin-bottom:10px"><button class="pri" onclick="openEdit()">+ Add session</button></div>`;
+ if(!list.length)h+=`<div class="empty">${all.length?"No sessions match this filter.":"No sessions yet. Click “Add session” to begin."}</div>`;
+ h+=list.map(s=>{const d=fmt(s.date);
+  const z=s.zoom&&safeUrl(s.zoom)?`<div class="zoom"><a href="${esc(s.zoom)}" target="_blank" rel="noopener">Open Zoom</a><button data-copy="${esc(s.id)}">Copy link</button></div>`:(s.status==="Confirmed"?`<div class="zoom"><span class="warn">Add the Zoom link</span></div>`:"");
+  const meta=[s.org,s.who?"Invite: "+s.who:"",s.inv?"Sent "+s.inv:""].filter(Boolean).map(esc).join(" · ");
+  return `<div class="card" data-id="${esc(s.id)}"><div class="date">${d?`<span>${d.m}</span><b>${d.d}</b><span>${d.w}</span>`:`<span>No</span><b>?</b><span>date</span>`}</div>
+  <div class="main"><div><span class="sp">${esc(s.speaker||"Speaker TBC")}</span><span class="badge s-${esc(s.status)}">${esc(s.status)}</span></div>
+  <div class="tp">${esc(s.topic||"Topic to be decided")}</div>${meta?`<div class="meta">${meta}</div>`:""}${s.notes?`<div class="meta">📝 ${esc(s.notes)}</div>`:""}${z}</div></div>`}).join("");
+ app.innerHTML=h;
+}
+
+$("#app").addEventListener("click",e=>{
+ const c=e.target.closest("[data-f]");if(c){filter=c.dataset.f;render();return}
+ const cp=e.target.closest("[data-copy]");if(cp){e.stopPropagation();const s=sessions.find(x=>x.id===cp.dataset.copy);copy(s.zoom);return}
+ if(e.target.closest("a"))return;
+ const cd=e.target.closest(".card");if(cd)openEdit(cd.dataset.id);
+});
+function copy(t){let ok=false;try{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(e){}
+ if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});toast("Zoom link copied")}
+$("#proj").onchange=e=>{cur=e.target.value;filter="all";try{localStorage.setItem("bas-cur",cur)}catch(x){}render()};
+
+function openNew(){$("#np-y").value=new Date().getFullYear();$("#np-err").textContent="";$("#ovp").classList.add("on")}
+$("#newp").onclick=openNew;$("#np-x").onclick=()=>$("#ovp").classList.remove("on");
+$("#np-ok").onclick=async()=>{
+ const season=$("#np-s").value,year=+$("#np-y").value;if(!year){$("#np-err").textContent="Enter a year.";return}
+ const id=(season+"-"+year).toLowerCase();if(projects.find(p=>p.id===id)){$("#np-err").textContent="That semester already exists.";return}
+ try{lastOwn=Date.now();await api({action:"saveProject",project:{id,season,year,name:season+" "+year,created:Date.now()}});await load();cur=id;filter="all";try{localStorage.setItem("bas-cur",cur)}catch(e){}
+ $("#ovp").classList.remove("on");render()}catch(e){$("#np-err").textContent="Could not save. Please try again."}
+};
+
+$("#e-status").innerHTML=ST.map(s=>`<option>${s}</option>`).join("");
+const F={date:"#e-date",status:"#e-status",speaker:"#e-sp",org:"#e-org",topic:"#e-topic",who:"#e-who",inv:"#e-inv",zoom:"#e-zoom",notes:"#e-notes"};
+function openEdit(id){
+ editing=id||null;const s=id?sessions.find(x=>x.id===id):{status:"Idea"};orig={};
+ for(const k in F){orig[k]=s[k]||"";$(F[k]).value=orig[k]}
+ $("#e-title").textContent=id?"Edit session":"Add session";$("#e-del").style.display=id?"":"none";$("#e-del").textContent="Delete";$("#e-err").textContent="";
+ $("#ove").classList.add("on");
+}
+$("#e-x").onclick=()=>$("#ove").classList.remove("on");
+$("#e-del").onclick=async()=>{const b=$("#e-del");if(b.textContent==="Delete"){b.textContent="Click again to confirm";return}
+ try{lastOwn=Date.now();await api({action:"deleteSession",id:editing});await load();$("#ove").classList.remove("on")}catch(e){$("#e-err").textContent="Could not delete."}};
+$("#e-ok").onclick=async()=>{
+ const v={};for(const k in F)v[k]=$(F[k]).value.trim();
+ if(v.zoom&&!safeUrl(v.zoom)){$("#e-err").textContent="The Zoom link must start with https://";return}
+ if(v.status==="Confirmed"&&!v.zoom)toast("Saved. Remember to add the Zoom link for this confirmed session.");
+ try{
+  lastOwn=Date.now();
+  if(editing){const ch={};for(const k in v)if(v[k]!==orig[k])ch[k]=v[k];
+   if(Object.keys(ch).length)await api({action:"saveSession",id:editing,fields:ch})}
+  else await api({action:"saveSession",id:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),fields:{...v,project:cur}});
+  await load();
+  $("#ove").classList.remove("on");
+ }catch(e){$("#e-err").textContent="Could not save. Please try again."}
+};
+
+async function api(b){const r=await fetch("/api/data",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});if(!r.ok)throw new Error("api");return r.json()}
+async function load(){
+ try{const r=await fetch("/api/data",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json(),ns=JSON.stringify(d);
+  const changed=ns!==sig,had=sig!=="";sig=ns;
+  if(changed){projects=d.projects;sessions=d.sessions;render()}return changed&&had;
+ }catch(e){if(!sig)$("#app").innerHTML='<div class="empty">Could not load the data. Please check that the Redis database is connected in Vercel, then redeploy.</div>';return false}}
+load();
+setInterval(async()=>{if(document.hidden)return;const ch=await load();if(ch&&Date.now()-lastOwn>6000)toast("Someone updated the planner")},5000);
+</script></body></html>

@@ -1,0 +1,7 @@
+{
+  "name": "bas-planner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Planner for the Book A Scientist live lectures. Developed by Manjula Gayan."
+}
